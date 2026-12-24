@@ -21,14 +21,55 @@
   ],
   "files": [
     { "kind": "folder", "path": "Assets", "target-membership": [ "Copycat" ] },
-    { "kind": "folder", "path": "Sources", "target-membership": [ "Copycat" ] },
+    {
+      "kind": "folder",
+      "path": "Sources",
+      "target-membership": [
+        "Copycat",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Copycat",
+          "exclusions": [
+            "/Localized: FileProvider/CopypartyUI/MainInterface.storyboard",
+            "FileProvider/Copyparty/FileProviderEnumerator.swift",
+            "FileProvider/Copyparty/FileProviderExtension.swift",
+            "FileProvider/Copyparty/FileProviderItem.swift",
+            "FileProvider/Copyparty/Info.plist",
+            "FileProvider/CopypartyUI/DocumentActionViewController.swift",
+            "FileProvider/CopypartyUI/Info.plist",
+          ],
+        }, {
+          "target": "Copyparty",
+          "inclusions": [
+            "FileProvider/Copyparty/FileProviderEnumerator.swift",
+            "FileProvider/Copyparty/FileProviderExtension.swift",
+            "FileProvider/Copyparty/FileProviderItem.swift",
+          ],
+        }, {
+          "target": "CopypartyUI",
+          "inclusions": [
+            "/Localized: FileProvider/CopypartyUI/MainInterface.storyboard",
+            "FileProvider/CopypartyUI/DocumentActionViewController.swift",
+          ],
+        },
+      ],
+    },
     { "path": "LICENSE", "target-membership": [ "Copycat/resources" ] },
     { "path": "README.md", "target-membership": [ "Copycat/resources" ] },
     {
       "kind": "group",
+      "name": "Frameworks",
+      "children": [
+        { "path": "<SDK>/System/Library/Frameworks/UniformTypeIdentifiers.framework", "target-membership": [ "Copyparty/frameworks" ] },
+      ],
+    }, {
+      "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/Copycat.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/Copyparty.appex", "id": "5B66957D30DD8EEF00ABDE52", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Copycat/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/CopypartyUI.appex", "id": "5B66958E30DD8EEF00ABDE52", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Copycat/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -38,10 +79,19 @@
       "id": "000000000000000100000000",
       "product": "Products/Copycat.app",
       "product-type": "application",
+      "dependencies": [
+        "CopypartyUI",
+        "Copyparty",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
       ],
       "package-product-members": [
         {
@@ -95,6 +145,77 @@
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2,7",
         "XROS_DEPLOYMENT_TARGET": "$(RECOMMENDED_XROS_DEPLOYMENT_TARGET)",
+      },
+    }, {
+      "name": "Copyparty",
+      "id": "5B66957C30DD8EEF00ABDE52",
+      "product": "Products/Copyparty.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "Sources/FileProvider/Copyparty/Copyparty.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Sources/FileProvider/Copyparty/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Copyparty",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.nsf-name.Copycat.Copyparty",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "iphoneos",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
+      },
+    }, {
+      "name": "CopypartyUI",
+      "id": "5B66958D30DD8EEF00ABDE52",
+      "product": "Products/CopypartyUI.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Sources/FileProvider/CopypartyUI/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "CopypartyUI",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.nsf-name.Copycat.CopypartyUI",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "iphoneos",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
       },
     },
   ],
@@ -170,5 +291,5 @@
     "XROS_DEPLOYMENT_TARGET": "27.3",
   },
   "last-upgrade": "27.3",
-  "last-swift-update": "27.0",
+  "last-swift-update": "27.3",
 }
