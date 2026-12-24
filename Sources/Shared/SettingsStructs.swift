@@ -1,8 +1,9 @@
 import Defaults
 import Foundation
 
-struct CopycatConfig: Codable, Defaults.Serializable {
-    var hostname: URL?
-    var password: String?
+struct CopypartyServer: Codable, Identifiable, Hashable, Defaults.Serializable {
+    var id: UUID = UUID() // we don't care what this value is
+    var host: URL
+    var pass: String?
 }
 

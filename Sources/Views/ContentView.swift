@@ -1,9 +1,13 @@
+import Defaults
 import SwiftUI
 
 struct ContentView: View {
     @State private var showingSettingsPopover = false
-    @State private var showingWizardPopover = false
     @State private var showingAboutPopover = false
+    @State private var showingAddServerPopover = false
+    
+    @Default(.serverlist) private var serverlist
+    @State private var server: CopypartyServer? = nil
     
     var body: some View {
         NavigationSplitView {
@@ -13,8 +17,13 @@ struct ContentView: View {
             // we should also begin to make use of the server interface
             // via detail: relatively early on.
             
-            List {
-                Text("TODO: implement stuff")
+            List(selection: $server) {
+                ForEach(serverlist) { server in
+                    ServerCardView(server: server)
+                }
+            }
+            .popover(isPresented: $showingAddServerPopover) {
+                AddServerView(isPresented: $showingAddServerPopover)
             }
             .popover(isPresented: $showingSettingsPopover) {
                 SettingsView(isPresented: $showingSettingsPopover)
@@ -24,8 +33,9 @@ struct ContentView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    NavigationLink(destination: EmptyView()) {
+                    Button { showingAddServerPopover = true } label: {
                         Label("Add Server", systemImage: "externaldrive.badge.plus")
+                        Label("Settings", systemImage: "gear")
                     }
                 }
                 ToolbarItem(placement: .secondaryAction) {

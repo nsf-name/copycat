@@ -21,21 +21,17 @@ struct AddServerView: View {
     
     var body: some View {
         NavigationStack {
-            Form {
-                // TODO: we need to key servers by a UUID we use internally
-                // since the unique combo of password+hostname is not safe
-                
+            Form {                
                 Section(header: Text("Server Configuation")) {
                     LabeledContent("Server URL") {
-                        TextField("Server URL", text: $hostname, prompt: Text("\(config.hostname?.absoluteString ?? "Required")"))
+                        TextField("Server URL", text: $hostname, prompt: Text("Required"))
                             .labelsHidden()
                             .multilineTextAlignment(.trailing)
                             .autocorrectionDisabled()
                             .textContentType(.URL)
                     }
                     LabeledContent("Password") {
-                        SecureField("Password", text: $password, prompt:
-                                        Text("\(config.password != nil ? "(Password saved)" : "Optional (Unset)")"))
+                        SecureField("Password", text: $password, prompt: Text("Optional (Unset)"))
                         .labelsHidden()
                         .multilineTextAlignment(.trailing)
                         .autocorrectionDisabled()
