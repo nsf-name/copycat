@@ -21,6 +21,7 @@ struct AboutView: View {
                 // TODO: put some image here, like the original Party UP! app
             }
             .navigationTitle(Text("About"))
+            .subtitleIfAvailable(Text("Info on this software"))
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { isPresented = false } label: {

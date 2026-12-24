@@ -11,6 +11,7 @@ struct SettingsView: View {
                 """)
             }
             .navigationTitle(Text("Settings"))
+            .subtitleIfAvailable(Text("Global options for all servers"))
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { isPresented = false } label: {

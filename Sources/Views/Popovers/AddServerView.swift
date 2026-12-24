@@ -40,6 +40,7 @@ struct AddServerView: View {
                 }
             }
             .navigationTitle(Text("Add Server"))
+            .subtitleIfAvailable(Text("You can modify this later"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { isPresented = false } label: {
