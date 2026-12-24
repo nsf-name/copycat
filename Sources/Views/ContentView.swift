@@ -11,8 +11,15 @@ struct ContentView: View {
     
     var body: some View {
         NavigationSplitView {
-            List(serverlist, selection: $selection) { server in
-                ServerCardView(server: server)
+            ZStack { // stable view identity on swap to anchor .popover
+                if serverlist.isEmpty {
+                    // TODO: animate transition to this when user deletes last server
+                    ContentUnavailableView("Add a server to get started", systemImage: "folder.badge.plus")
+                } else {
+                    List(serverlist, selection: $selection) { server in
+                        ServerCardView(server: server)
+                    }
+                }
             }
             .popover(isPresented: $showingAddServerPopover) {
                 AddServerView(isPresented: $showingAddServerPopover)
@@ -42,6 +49,7 @@ struct ContentView: View {
                 }
             }
             .navigationTitle(Text("Copycat!"))
+            .subtitleIfAvailable(Text("Server browser and editor"))
         } detail: {
             if let server = serverlist.first(where: { $0.id == selection }) {
                 ServerInfoView(server: server)

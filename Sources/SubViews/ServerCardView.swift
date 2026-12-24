@@ -1,7 +1,9 @@
+import Defaults
 import SwiftUI
 
 struct ServerCardView: View {
     let server: CopypartyServer
+    @Default(.serverlist) private var serverlist
     
     var body: some View {
         // TODO: put more things here.
@@ -9,10 +11,12 @@ struct ServerCardView: View {
             Text(server.host.absoluteString)
         }.swipeActions(allowsFullSwipe: false) {
             Button(role: .destructive) {
-                print("totally deleted")
-            } label: {
-                Text("delete")
-            }.tint(.red)
+                serverlist.remove(at: serverlist.firstIndex(of: server)!)
+            } label: { Image(systemName: "trash") }.tint(.red)
+            
+            Button {
+                print("totally edited")
+            } label: { Image(systemName: "pencil") }.tint(.blue)
         }
     }
 }
