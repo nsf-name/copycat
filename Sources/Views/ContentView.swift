@@ -7,20 +7,12 @@ struct ContentView: View {
     @State private var showingAddServerPopover = false
     
     @Default(.serverlist) private var serverlist
-    @State private var server: CopypartyServer? = nil
+    @State private var selection: CopypartyServer.ID?
     
     var body: some View {
         NavigationSplitView {
-            // TODO: this will grow into the main server browser.
-            // then like 90% of the work we need to do should live
-            // in the FileProvider, since this is just a UI for those
-            // we should also begin to make use of the server interface
-            // via detail: relatively early on.
-            
-            List(selection: $server) {
-                ForEach(serverlist) { server in
-                    ServerCardView(server: server)
-                }
+            List(serverlist, selection: $selection) { server in
+                ServerCardView(server: server)
             }
             .popover(isPresented: $showingAddServerPopover) {
                 AddServerView(isPresented: $showingAddServerPopover)
@@ -51,7 +43,11 @@ struct ContentView: View {
             }
             .navigationTitle(Text("Copycat!"))
         } detail: {
-            EmptyView()
+            if let server = serverlist.first(where: { $0.id == selection }) {
+                ServerInfoView(server: server)
+            } else {
+                ContentUnavailableView("No server selected", systemImage: "folder.badge.questionmark")
+            }
         }
     }
 }
