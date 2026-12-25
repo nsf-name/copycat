@@ -2,8 +2,10 @@ import Defaults
 import SwiftUI
 
 struct ServerCardView: View {
-    let server: CopypartyServer
+    @Binding var server: CopypartyServer
     @Default(.serverlist) private var serverlist
+    
+    @State private var showingEditServerPopover = false
     
     var body: some View {
         // TODO: put more things here.
@@ -15,8 +17,10 @@ struct ServerCardView: View {
             } label: { Image(systemName: "trash") }.tint(.red)
             
             Button {
-                print("totally edited")
+                showingEditServerPopover = true
             } label: { Image(systemName: "pencil") }.tint(.blue)
+        }.popover(isPresented: $showingEditServerPopover) {
+            EditServerView(isPresented: $showingEditServerPopover, server: $server)
         }
     }
 }

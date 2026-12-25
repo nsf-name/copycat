@@ -16,7 +16,7 @@ struct ContentView: View {
                     // TODO: animate transition to this when user deletes last server
                     ContentUnavailableView("Add a server to get started", systemImage: "folder.badge.plus")
                 } else {
-                    List(serverlist, selection: $selection) { server in
+                    List($serverlist, selection: $selection) { server in
                         ServerCardView(server: server)
                     }
                 }
@@ -34,7 +34,6 @@ struct ContentView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button { showingAddServerPopover = true } label: {
                         Label("Add Server", systemImage: "externaldrive.badge.plus")
-                        Label("Settings", systemImage: "gear")
                     }
                 }
                 ToolbarItem(placement: .secondaryAction) {
@@ -51,8 +50,8 @@ struct ContentView: View {
             .navigationTitle(Text("Copycat!"))
             .subtitleIfAvailable(Text("Server browser and editor"))
         } detail: {
-            if let server = serverlist.first(where: { $0.id == selection }) {
-                ServerInfoView(server: server)
+            if let i = serverlist.firstIndex(where: { $0.id == selection}) {
+                ServerInfoView(server: $serverlist[i])
             } else {
                 ContentUnavailableView("No server selected", systemImage: "folder.badge.questionmark")
             }
