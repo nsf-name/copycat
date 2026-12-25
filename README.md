@@ -1,7 +1,7 @@
 # Copycat!
 *Copyparty client for iOS*
 
-Copycat aspires to be a useful [copyparty](https://copyparty.eu) client that integrates into the iOS Files app via the [File Provider Framework] (https://developer.apple.com/documentation/fileprovider). It uses copyparty's HTTPS API to connect to servers.
+Copycat aspires to be a useful [copyparty](https://copyparty.eu) client that integrates into the iOS Files app via the [File Provider Framework](https://developer.apple.com/documentation/fileprovider). It uses copyparty's HTTPS API to connect to servers.
 
 Current goals before releasing on the App Store:
 - Can actually use copyparty API in-app
