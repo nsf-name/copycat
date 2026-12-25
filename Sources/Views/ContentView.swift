@@ -17,7 +17,11 @@ struct ContentView: View {
                         .transition(.opacity.combined(with: .scale(scale: 0.95)))
                 } else {
                     List($serverlist, selection: $selection) { server in
-                        ServerCardView(server: server)
+                        ServerCardView(server: server, onDelete: {
+                            if let i = serverlist.firstIndex(where: { $0.id == server.id }) {
+                                serverlist.remove(at: i)
+                            }
+                        })
                     }
                     .transition(.opacity)
                 }

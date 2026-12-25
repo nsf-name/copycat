@@ -4,6 +4,8 @@ import SwiftUI
 
 struct ServerCardView: View {
     @Binding var server: CopypartyServer
+    // delete function so parent NavStack pushes us to right View
+    let onDelete: () -> Void
 
     @Environment(\.logger) private var logger
     @Default(.serverlist) private var serverlist
@@ -16,9 +18,8 @@ struct ServerCardView: View {
         }
         .swipeActions(allowsFullSwipe: false) {
             Button(role: .destructive) {
-                // TODO: crashes on last item
-                serverlist.remove(at: serverlist.firstIndex(of: server)!)
                 logger.info("Deleted server: \(server.host.absoluteString)")
+                onDelete()
             } label: { Image(systemName: "trash") }.tint(.red)
 
             Button {

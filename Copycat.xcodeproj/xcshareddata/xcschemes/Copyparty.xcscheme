@@ -57,9 +57,9 @@
       launchAutomaticallySubstyle = "2"
       queueDebuggingEnabled = "No">
       <RemoteRunnable
-         runnableDebuggingMode = "2"
-         BundleIdentifier = "com.apple.springboard"
-         RemotePath = "/Today">
+         runnableDebuggingMode = "0"
+         BundleIdentifier = "com.nsf-name.Copycat"
+         RemotePath = "/Users/nsf/Library/Developer/CoreSimulator/Devices/9B21DB79-613D-47FC-9162-73B8E05DB278/data/Containers/Bundle/Application/8D18C97B-DF81-4C86-912A-AF2D4ECC557F/Copycat.app">
       </RemoteRunnable>
       <MacroExpansion>
          <BuildableReference
