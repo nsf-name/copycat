@@ -15,12 +15,15 @@ struct ContentView: View {
                 if serverlist.isEmpty {
                     // TODO: animate transition to this when user deletes last server
                     ContentUnavailableView("Add a server to get started", systemImage: "folder.badge.plus")
+                        .transition(.opacity.combined(with: .scale(scale: 0.95)))
                 } else {
                     List($serverlist, selection: $selection) { server in
                         ServerCardView(server: server)
                     }
+                    .transition(.opacity)
                 }
             }
+            .animation(.smooth, value: serverlist.isEmpty)
             .popover(isPresented: $showingAddServerPopover) {
                 AddServerView(isPresented: $showingAddServerPopover)
             }
