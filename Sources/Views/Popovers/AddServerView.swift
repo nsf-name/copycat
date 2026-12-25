@@ -4,13 +4,13 @@ import SwiftUI
 
 struct AddServerView: View {
     @Binding var isPresented: Bool
-    
+
     @Environment(\.logger) private var logger
     @Default(.serverlist) private var serverlist
-    
+
     @State private var password: String = ""
     @State private var hostname: String = ""
-    
+
     // validate that the URL is of the form http{s}://{something}
     private func serverURL(from string: String) -> URL? {
         let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -21,24 +21,27 @@ struct AddServerView: View {
                 else { return nil }
         return parts.url
     }
-    
+
     private func save() {
-        // TODO: this should add/remove the NSFileProviderDomain
-        // https://developer.apple.com/documentation/FileProvider/synchronizing-files-using-file-provider-extensions
-        
-        // note that removing a provider deletes ALL the files!
+        let urlpath = serverURL(from: hostname)!
+
         serverlist.append(CopypartyServer(
             // SAFETY: verified before this
-            host: serverURL(from: hostname)!,
+            host: urlpath,
             // nil represents an empty password
             pass: password.isEmpty ? nil: password,
         ))
+        // TODO: this is a hack
+        NSFileProviderManager.removeAllDomains { _ in }
+        let identifier = NSFileProviderDomainIdentifier(rawValue: UUID().uuidString)
+        let domain = NSFileProviderDomain(identifier: identifier, displayName: urlpath.host() ?? "Copyparty")
+        NSFileProviderManager.add(domain) { _ in }
         logger.info("Added server: \(serverURL(from: hostname)!.absoluteString)")
     }
-    
+
     var body: some View {
         NavigationStack {
-            Form {                
+            Form {
                 Section(header: Text("Server Configuation")) {
                     LabeledContent("Server URL") {
                         TextField("Server URL", text: $hostname, prompt: Text("Required"))
@@ -77,4 +80,3 @@ struct AddServerView: View {
         }
     }
 }
-

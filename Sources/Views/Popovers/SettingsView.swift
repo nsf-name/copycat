@@ -4,10 +4,10 @@ import SwiftUI
 
 struct SettingsView: View {
     @Binding var isPresented: Bool
-    
+
     @Environment(\.logger) private var logger
     @Default(.settings) private var settings
-    
+
     var body: some View {
         NavigationStack {
             Form {

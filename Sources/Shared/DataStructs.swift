@@ -11,4 +11,3 @@ struct CopypartyServer: Codable, Identifiable, Hashable, Defaults.Serializable {
 struct CopycatSettings: Codable, Hashable, Defaults.Serializable {
     var verboseLogs: Bool = false
 }
-

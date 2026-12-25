@@ -6,12 +6,12 @@ struct ServerInfoView: View {
     @Binding var server: CopypartyServer
     // delete function so parent NavStack pushes us to right View
     let onDelete: () -> Void
-    
+
     @Environment(\.logger) private var logger
     @Default(.serverlist) private var serverlist
-    
+
     @State private var showingEditServerPopover = false
-    
+
     var body: some View {
         NavigationStack {
             List {
@@ -40,4 +40,3 @@ struct ServerInfoView: View {
         }
     }
 }
-

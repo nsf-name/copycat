@@ -5,10 +5,10 @@ struct ContentView: View {
     @State private var showingSettingsPopover = false
     @State private var showingAboutPopover = false
     @State private var showingAddServerPopover = false
-    
+
     @Default(.serverlist) private var serverlist
     @State private var selection: CopypartyServer.ID?
-    
+
     var body: some View {
         NavigationSplitView {
             ZStack { // stable view identity on swap to anchor .popover
@@ -63,4 +63,3 @@ struct ContentView: View {
         }
     }
 }
-
