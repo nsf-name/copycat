@@ -63,6 +63,8 @@
     },
     { "path": "LICENSE", "target-membership": [ "Copycat/resources" ] },
     { "path": "README.md", "target-membership": [ "Copycat/resources" ] },
+    { "path": "SECURITY.md", "target-membership": [ "Copycat/resources" ] },
+    { "path": "CONTRIBUTING.md", "target-membership": [ "Copycat/resources" ] },
     {
       "kind": "group",
       "name": "Frameworks",
