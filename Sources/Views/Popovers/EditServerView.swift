@@ -39,6 +39,24 @@ struct EditServerView: View {
         logger.info("Edited server: \(serverURL(from: hostname)!.absoluteString)")
     }
 
+    // invariants that are true everywhere else in the code
+    private func invalid() -> Bool {
+        // must unwrap to a safe domain
+        if let domain = serverURL(from: hostname) {
+            // cannot have same domain
+            let domainUnique = !serverlist.contains(where: { $0.host == domain })
+            // must have a host value
+            let domainHasHost = domain.host != nil
+            // must have a valid scheme
+            let domainHasScheme = domain.scheme != nil
+
+            if domainUnique && domainHasHost && domainHasScheme {
+                return false
+            }
+        }
+        return true
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -74,7 +92,7 @@ struct EditServerView: View {
                     } label: {
                         Label("Save", systemImage: "checkmark")
                     }
-                    .disabled(serverURL(from: hostname) == nil)
+                    .disabled(invalid())
                 }
             }
         }

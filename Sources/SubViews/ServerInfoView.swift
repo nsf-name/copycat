@@ -15,8 +15,8 @@ struct ServerInfoView: View {
     var body: some View {
         NavigationStack {
             List {
-                Text(server.host.absoluteString)
-                Text(server.pass ?? "(No password)")
+                Text("Host: \(server.host.host()!)")
+                Text("Pass: \(server.pass ?? "(No password)")")
             }
             .popover(isPresented: $showingEditServerPopover) {
                 EditServerView(isPresented: $showingEditServerPopover, server: $server)
@@ -37,6 +37,7 @@ struct ServerInfoView: View {
                 }
             }
             .navigationTitle("Server Info")
+            .subtitleIfAvailable(Text("\(server.host.absoluteString)"))
         }
     }
 }

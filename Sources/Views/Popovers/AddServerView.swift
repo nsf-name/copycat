@@ -24,19 +24,35 @@ struct AddServerView: View {
 
     private func save() {
         let urlpath = serverURL(from: hostname)!
-
         serverlist.append(CopypartyServer(
-            // SAFETY: verified before this
             host: urlpath,
             // nil represents an empty password
             pass: password.isEmpty ? nil: password,
         ))
-        // TODO: this is a hack
+        // TODO: this is a hack; we need to also remove it on delete
         NSFileProviderManager.removeAllDomains { _ in }
-        let identifier = NSFileProviderDomainIdentifier(rawValue: UUID().uuidString)
-        let domain = NSFileProviderDomain(identifier: identifier, displayName: urlpath.host() ?? "Copyparty")
-        NSFileProviderManager.add(domain) { _ in }
+        let ident = NSFileProviderDomainIdentifier(rawValue: UUID().uuidString)
+        let provider = NSFileProviderDomain(identifier: ident, displayName: urlpath.host()!)
+        NSFileProviderManager.add(provider) { _ in }
         logger.info("Added server: \(serverURL(from: hostname)!.absoluteString)")
+    }
+
+    // invariants that are true everywhere else in the code
+    private func invalid() -> Bool {
+        // must unwrap to a safe domain
+        if let domain = serverURL(from: hostname) {
+            // cannot have same domain
+            let domainUnique = !serverlist.contains(where: { $0.host == domain })
+            // must have a host value
+            let domainHasHost = domain.host != nil
+            // must have a valid scheme
+            let domainHasScheme = domain.scheme != nil
+
+            if domainUnique && domainHasHost && domainHasScheme {
+                return false
+            }
+        }
+        return true
     }
 
     var body: some View {
@@ -74,7 +90,7 @@ struct AddServerView: View {
                     } label: {
                         Label("Save", systemImage: "checkmark")
                     }
-                    .disabled(serverURL(from: hostname) == nil)
+                    .disabled(invalid())
                 }
             }
         }

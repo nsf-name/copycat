@@ -14,7 +14,7 @@ struct ServerCardView: View {
 
     var body: some View {
         VStack {
-            Text(server.host.absoluteString)
+            Text(server.host.host()!)
         }
         .swipeActions(allowsFullSwipe: false) {
             Button(role: .destructive) {
