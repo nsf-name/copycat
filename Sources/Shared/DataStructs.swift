@@ -7,3 +7,8 @@ struct CopypartyServer: Codable, Identifiable, Hashable, Defaults.Serializable {
     var pass: String?
 }
 
+// TODO: add more settings as they become relevant
+struct CopycatSettings: Codable, Hashable, Defaults.Serializable {
+    var verboseLogs: Bool = false
+}
+

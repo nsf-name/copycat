@@ -11,7 +11,8 @@ struct ServerCardView: View {
         // TODO: put more things here.
         VStack {
             Text(server.host.absoluteString)
-        }.swipeActions(allowsFullSwipe: false) {
+        }
+        .swipeActions(allowsFullSwipe: false) {
             Button(role: .destructive) {
                 serverlist.remove(at: serverlist.firstIndex(of: server)!)
             } label: { Image(systemName: "trash") }.tint(.red)
@@ -19,7 +20,8 @@ struct ServerCardView: View {
             Button {
                 showingEditServerPopover = true
             } label: { Image(systemName: "pencil") }.tint(.blue)
-        }.popover(isPresented: $showingEditServerPopover) {
+        }
+        .popover(isPresented: $showingEditServerPopover) {
             EditServerView(isPresented: $showingEditServerPopover, server: $server)
         }
     }
