@@ -1,8 +1,11 @@
 import Defaults
+import Logging
 import SwiftUI
 
 struct AddServerView: View {
     @Binding var isPresented: Bool
+    
+    @Environment(\.logger) private var logger
     @Default(.serverlist) private var serverlist
     
     @State private var password: String = ""
@@ -22,6 +25,7 @@ struct AddServerView: View {
     private func save() {
         // TODO: this should add/remove the NSFileProviderDomain
         // https://developer.apple.com/documentation/FileProvider/synchronizing-files-using-file-provider-extensions
+        
         // note that removing a provider deletes ALL the files!
         serverlist.append(CopypartyServer(
             // SAFETY: verified before this
@@ -29,6 +33,7 @@ struct AddServerView: View {
             // nil represents an empty password
             pass: password.isEmpty ? nil: password,
         ))
+        logger.info("Added server: \(serverURL(from: hostname)!.absoluteString)")
     }
     
     var body: some View {

@@ -1,9 +1,11 @@
 import Defaults
+import Logging
 import SwiftUI
 
 struct SettingsView: View {
     @Binding var isPresented: Bool
     
+    @Environment(\.logger) private var logger
     @Default(.settings) private var settings
     
     var body: some View {
@@ -19,7 +21,10 @@ struct SettingsView: View {
             .subtitleIfAvailable(Text("Global options for all servers"))
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Button { isPresented = false } label: {
+                    Button {
+                        // TODO: should log if settings are toggled
+                        isPresented = false
+                    } label: {
                         Image(systemName: "checkmark")
                     }
                 }

@@ -1,10 +1,12 @@
 import Defaults
+import Logging
 import SwiftUI
 
 struct EditServerView: View {
     @Binding var isPresented: Bool
     @Binding var server: CopypartyServer
     
+    @Environment(\.logger) private var logger
     @Default(.serverlist) private var serverlist
     
     @State private var password: String = ""
@@ -34,6 +36,7 @@ struct EditServerView: View {
             // nil represents an empty password
             pass: password.isEmpty ? nil: password,
         ))
+        logger.info("Edited server: \(serverURL(from: hostname)!.absoluteString)")
     }
     
     var body: some View {

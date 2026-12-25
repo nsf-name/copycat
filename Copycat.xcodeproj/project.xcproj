@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "9.0.9",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/apple/swift-log",
+      "version": {
+        "up-to-next-major-version": "1.18.0",
+      },
     },
   ],
   "files": [
@@ -101,6 +107,14 @@
         }, {
           "package": "Defaults",
           "product-name": "DefaultsMacros",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "swift-log",
+          "product-name": "InMemoryLogging",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "swift-log",
+          "product-name": "Logging",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
