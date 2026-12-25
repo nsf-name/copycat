@@ -9,7 +9,7 @@ struct AddServerView: View {
     @State private var hostname: String = ""
     
     // validate that the URL is of the form http{s}://{something}
-    func serverURL(from string: String) -> URL? {
+    private func serverURL(from string: String) -> URL? {
         let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let parts = URLComponents(string: trimmed),
               let scheme = parts.scheme?.lowercased(),
@@ -17,6 +17,18 @@ struct AddServerView: View {
               let host = parts.host, !host.isEmpty
                 else { return nil }
         return parts.url
+    }
+    
+    private func save() {
+        // TODO: this should add/remove the NSFileProviderDomain
+        // https://developer.apple.com/documentation/FileProvider/synchronizing-files-using-file-provider-extensions
+        // note that removing a provider deletes ALL the files!
+        serverlist.append(CopypartyServer(
+            // SAFETY: verified before this
+            host: serverURL(from: hostname)!,
+            // nil represents an empty password
+            pass: password.isEmpty ? nil: password,
+        ))
     }
     
     var body: some View {
@@ -49,15 +61,7 @@ struct AddServerView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
-                        // TODO: this should add/remove the NSFileProviderDomain
-                        // https://developer.apple.com/documentation/FileProvider/synchronizing-files-using-file-provider-extensions
-                        // note that removing a provider deletes ALL the files!
-                        serverlist.append(CopypartyServer(
-                            // SAFETY: verified before this
-                            host: serverURL(from: hostname)!,
-                            // nil represents an empty password
-                            pass: password.isEmpty ? nil: password,
-                        ))
+                        save()
                         isPresented = false
                     } label: {
                         Label("Save", systemImage: "checkmark")
