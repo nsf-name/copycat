@@ -53,7 +53,10 @@ struct ContentView: View {
             .subtitleIfAvailable(Text("Server browser and editor"))
         } detail: {
             if let i = serverlist.firstIndex(where: { $0.id == selection}) {
-                ServerInfoView(server: $serverlist[i])
+                ServerInfoView(server: $serverlist[i], onDelete: {
+                    selection = nil
+                    serverlist.remove(at: i)
+                })
             } else {
                 ContentUnavailableView("No server selected", systemImage: "folder.badge.questionmark")
             }
