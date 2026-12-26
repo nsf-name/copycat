@@ -5,6 +5,8 @@ actor LogReader {
 
     init(dir: URL) { self.dir = dir }
 
+    // TODO: need export()... or even just copy to clipboard.
+
     // get all the log files, oldest first
     func logFiles(in dir: URL) throws -> [URL] {
         func modified(_ url: URL) -> Date {

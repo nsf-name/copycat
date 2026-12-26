@@ -28,6 +28,7 @@ struct LogView: View {
                     ContentUnavailableView("No Output", systemImage: "text.alignleft")
                         .transition(.opacity.combined(with: .scale(scale: 0.95)))
                 } else {
+                    // TODO: would be nice to have horizontal scroll...
                     List(Array(lines.enumerated()), id: \.offset) { _, line in
                         Text(line).font(.caption.monospaced())
                     }
