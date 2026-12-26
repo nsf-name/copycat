@@ -11,9 +11,11 @@ extension EnvironmentValues {
     private func configureLogging() throws {
         let logdir = URL.applicationSupportDirectory.appending(path: "logs")
         let logfile = logdir.appending(path: "Copycat.log")
+        // ~32MB, which stores functionally infinite logs for our needs
         let conf = RotationConfig(suffixExtension: .numbering,
                                   maxFileSize: 30 * 1024 * 1024,
                                   maxArchivedFilesCount: 5)
+
         let console = ConsoleLogger("com.nsf-name.Copycat.console")
         let file = try FileRotationLogger("com.nsf-name.Copycat.file",
                                           logLevel: .info,

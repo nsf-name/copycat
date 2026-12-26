@@ -17,7 +17,7 @@ actor LogReader {
             .sorted { modified($0) < modified($1) }
     }
 
-    // Last maxBytes across current and rotated files, split into lines, oldest first.
+    // last maxBytes across current and rotated files, split into lines, oldest first.
     func tail(maxBytes: Int = 256 * 1024) throws -> [String] {
         var remaining = maxBytes
         var chunks: [[String]] = []
@@ -41,5 +41,21 @@ actor LogReader {
             remaining -= data.count
         }
         return chunks.reversed().flatMap { $0 }
+    }
+
+    func clear() throws {
+        for url in try logFiles(in: dir) {
+            do {
+                if url.lastPathComponent == "Copycat.log" {
+                    // truncate in place since Puppy will delete it
+                    let handle = try FileHandle(forWritingTo: url)
+                    defer { try? handle.close() }
+                    try handle.truncate(atOffset: 0)
+                } else {
+                    try FileManager.default.removeItem(at: url)
+                }
+            // it's been rotated away since we listed it!
+            } catch CocoaError.fileNoSuchFile { }
+        }
     }
 }
