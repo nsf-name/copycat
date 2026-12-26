@@ -24,7 +24,7 @@ struct LogFormatter: LogFormattable {
         } ?? ""
 
         return "\(date.formatted(timestamp)) [\("\(level)".uppercased())] "
-        + "\(category) \(source):\(line) {\(function)}: \(message)\(metadata)"
+        + "\(category) {\(source):\(line)}: \(message)\(metadata)"
     }
 }
 
