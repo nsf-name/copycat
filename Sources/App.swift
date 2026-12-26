@@ -9,7 +9,7 @@ extension EnvironmentValues {
 
 struct LogFormatter: LogFormattable {
     private let timestamp = Date.ISO8601FormatStyle(
-        includingFractionalSeconds: true,
+        includingFractionalSeconds: false,
         timeZone: .current
     )
 
