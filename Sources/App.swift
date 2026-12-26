@@ -3,8 +3,8 @@ import Logging
 import SwiftUI
 
 extension EnvironmentValues {
-    @Entry var logger = Logging.Logger(label: "com.nsf-name.Copycat")
-    @Entry var logReader = LogReader(dir: URL.applicationSupportDirectory.appending(path: "logs"))
+    @Entry var logger = Logging.Logger.shared
+    @Entry var logReader = LogReader.shared
 }
 
 @main struct CopycatApp: App {
