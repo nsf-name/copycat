@@ -23,6 +23,12 @@
       "version": {
         "up-to-next-major-version": "1.18.0",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/sushichop/Puppy",
+      "version": {
+        "up-to-next-major-version": "0.12.0",
+      },
     },
   ],
   "files": [
@@ -109,6 +115,10 @@
         }, {
           "package": "Defaults",
           "product-name": "DefaultsMacros",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Puppy",
+          "product-name": "Puppy",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "swift-log",

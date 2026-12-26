@@ -1,5 +1,5 @@
 {
-  "originHash" : "2212cb415898c585e536543d0bdadd8241e30a924fa4da07a43a42717d498b89",
+  "originHash" : "4133e238ad65d09e0b071b731c111d0ce881e0d2d4715550010d55dbd7d9da45",
   "pins" : [
     {
       "identity" : "defaults",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "00a7465a0668a87fa159e779b9d80f1f9652357e",
         "version" : "9.0.9"
+      }
+    },
+    {
+      "identity" : "puppy",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/sushichop/Puppy",
+      "state" : {
+        "revision" : "a3e51f2656b2c110bd87da5779612fd1d9c4eae7",
+        "version" : "0.12.0"
       }
     },
     {

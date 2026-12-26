@@ -24,19 +24,15 @@ struct EditServerView: View {
     }
 
     private func save() {
-        // TODO: this should add/remove the NSFileProviderDomain
-        // https://developer.apple.com/documentation/FileProvider/synchronizing-files-using-file-provider-extensions
-        // note that removing a provider deletes ALL the files!
-
-        // we remove and re-add the entry.
+        let urlpath = serverURL(from: hostname)!
         serverlist.removeAll(where: { $0.id == server.id })
         serverlist.append(CopypartyServer(
             // SAFETY: verified before this
-            host: serverURL(from: hostname)!,
+            host: urlpath,
             // nil represents an empty password
             pass: password.isEmpty ? nil: password,
         ))
-        logger.info("Edited server: \(serverURL(from: hostname)!.absoluteString)")
+        logger.info("Edited server: \(urlpath.absoluteString)")
     }
 
     // invariants that are true everywhere else in the code
@@ -76,6 +72,8 @@ struct EditServerView: View {
                             .textContentType(.password)
                     }
                 }
+                // TODO: put some type of wizard here that assists with adding server
+                // should tell the user why their input is failing, if it is
             }
             .navigationTitle(Text("Edit Server"))
             .subtitleIfAvailable(Text("You can modify this later"))

@@ -2,9 +2,10 @@ import Defaults
 import SwiftUI
 
 struct ContentView: View {
-    @State private var showingSettingsPopover = false
-    @State private var showingAboutPopover = false
     @State private var showingAddServerPopover = false
+    @State private var showingSettingsPopover = false
+    @State private var showingLogsPopover = false
+    @State private var showingAboutPopover = false
 
     @Default(.serverlist) private var serverlist
     @State private var selection: CopypartyServer.ID?
@@ -30,6 +31,9 @@ struct ContentView: View {
             .popover(isPresented: $showingAddServerPopover) {
                 AddServerView(isPresented: $showingAddServerPopover)
             }
+            .popover(isPresented: $showingLogsPopover) {
+                LogView(isPresented: $showingLogsPopover)
+            }
             .popover(isPresented: $showingSettingsPopover) {
                 SettingsView(isPresented: $showingSettingsPopover)
             }
@@ -45,6 +49,11 @@ struct ContentView: View {
                 ToolbarItem(placement: .secondaryAction) {
                     Button { showingSettingsPopover = true } label: {
                         Label("Settings", systemImage: "gear")
+                    }
+                }
+                ToolbarItem(placement: .secondaryAction) {
+                    Button { showingLogsPopover = true } label: {
+                        Label("Logs", systemImage: "printer.dotmatrix")
                     }
                 }
                 ToolbarItem(placement: .secondaryAction) {

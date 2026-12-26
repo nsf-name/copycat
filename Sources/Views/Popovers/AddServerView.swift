@@ -34,7 +34,7 @@ struct AddServerView: View {
         let ident = NSFileProviderDomainIdentifier(rawValue: UUID().uuidString)
         let provider = NSFileProviderDomain(identifier: ident, displayName: urlpath.host()!)
         NSFileProviderManager.add(provider) { _ in }
-        logger.info("Added server: \(serverURL(from: hostname)!.absoluteString)")
+        logger.info("Added server: \(urlpath.absoluteString)")
     }
 
     // invariants that are true everywhere else in the code
@@ -74,6 +74,8 @@ struct AddServerView: View {
                         .textContentType(.password)
                     }
                 }
+                // TODO: put some type of wizard here that assists with adding server
+                // should tell the user why their input is failing, if it is
             }
             .navigationTitle(Text("Add Server"))
             .subtitleIfAvailable(Text("You can modify this later"))
